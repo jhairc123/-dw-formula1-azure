@@ -1,0 +1,13 @@
+{
+	"name": "LS_ADLS_Formula1",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "Conexion a Azure Data Lake Storage Gen2 para acceder a los archivos CSV originales de Formula 1 almacenados en el contenedor RAW.",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://stformula1dw2026.dfs.core.windows.net/",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDg4QTM5REVGLTNERDctNDY4My05RkVELUI0QjA5OURBOTVBQl83ZTFhNzZlNS1hMWFiLTQ4YzAtYjlkNi02YmFmZmY2MTYzNmIiDQp9"
+		}
+	}
+}
