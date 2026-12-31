@@ -1,0 +1,36 @@
+{
+	"name": "PL_00_Inicializacion",
+	"properties": {
+		"description": "Inicialización de la estructura del Data Warehouse de Formula 1 mediante la creación de esquemas y tablas necesarias para los procesos ETL.",
+		"activities": [
+			{
+				"name": "SCR_01_Crear_Esquemas",
+				"description": "Creacion de los esquemas bronze, silver y gold en la base de datos dw_formula_1.",
+				"type": "Script",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "LS_SQL_Formula1",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "-- =============================================\r\n-- Data Warehouse Formula 1 (1950 - 2024)\r\n-- Inicializacion de esquemas\r\n-- =============================================\r\n\r\n-- Capa Bronze\r\nIF NOT EXISTS (\r\n    SELECT 1 FROM sys.schemas\r\n    WHERE name = 'bronze'\r\n)\r\nBEGIN\r\n    EXEC('CREATE SCHEMA bronze AUTHORIZATION dbo');\r\nEND;\r\n\r\n-- Capa Silver\r\nIF NOT EXISTS (\r\n    SELECT 1 FROM sys.schemas\r\n    WHERE name = 'silver'\r\n)\r\nBEGIN\r\n    EXEC('CREATE SCHEMA silver AUTHORIZATION dbo');\r\nEND;\r\n\r\n-- Capa Gold\r\nIF NOT EXISTS (\r\n    SELECT 1 FROM sys.schemas\r\n    WHERE name = 'gold'\r\n)\r\nBEGIN\r\n    EXEC('CREATE SCHEMA gold AUTHORIZATION dbo');\r\nEND;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			}
+		],
+		"annotations": []
+	}
+}
