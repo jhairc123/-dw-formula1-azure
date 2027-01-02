@@ -1,0 +1,35 @@
+{
+	"name": "DS_RAW_CSV",
+	"properties": {
+		"description": "Dataset parametrizado para la lectura dinamica de archivos CSV de Formula 1 almacenados en la capa RAW de Azure Data Lake Storage Gen2 mediante el parametro p_archivo.",
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_archivo": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "01_RAW"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().p_archivo",
+					"type": "Expression"
+				},
+				"fileSystem": "raw"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
