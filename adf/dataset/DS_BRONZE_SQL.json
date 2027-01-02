@@ -1,0 +1,28 @@
+{
+	"name": "DS_BRONZE_SQL",
+	"properties": {
+		"description": "Dataset parametrizado para la escritura dinamica en las tablas del esquema bronze de Azure SQL Database mediante el parametro p_tabla.",
+		"linkedServiceName": {
+			"referenceName": "LS_SQL_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_tabla": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "02_BRONZE"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": {
+				"value": "@dataset().p_tabla",
+				"type": "Expression"
+			}
+		}
+	}
+}
