@@ -29,6 +29,40 @@
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
 				}
+			},
+			{
+				"name": "SCR_02_Crear_Tablas_Bronze",
+				"description": "Creacion de las siete tablas de la capa Bronze para almacenar los registros originales del dataset de Formula 1, preservando los datos sin aplicar transformaciones ni restricciones de integridad.",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "SCR_01_Crear_Esquemas",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "LS_SQL_Formula1",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "NonQuery",
+							"text": "-- PROYECTO: DATA WAREHOUSE FORMULA 1\r\n-- CAPA: BRONZE\r\n-- ACTIVIDAD: SCR_02_Crear_Tablas_Bronze\r\n\r\n-- =====================================================\r\n-- 1. CIRCUITS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.circuits', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.circuits (\r\n        circuitId       NVARCHAR(50) NULL,\r\n        circuitRef      NVARCHAR(100) NULL,\r\n        [name]          NVARCHAR(200) NULL,\r\n        [location]      NVARCHAR(150) NULL,\r\n        country         NVARCHAR(100) NULL,\r\n        lat             NVARCHAR(50) NULL,\r\n        lng             NVARCHAR(50) NULL,\r\n        alt             NVARCHAR(50) NULL,\r\n        [url]           NVARCHAR(500) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 2. CONSTRUCTORS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.constructors', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.constructors (\r\n        constructorId   NVARCHAR(50) NULL,\r\n        constructorRef  NVARCHAR(100) NULL,\r\n        [name]          NVARCHAR(200) NULL,\r\n        nationality     NVARCHAR(100) NULL,\r\n        [url]           NVARCHAR(500) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 3. DRIVERS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.drivers', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.drivers (\r\n        driverId        NVARCHAR(50) NULL,\r\n        driverRef       NVARCHAR(100) NULL,\r\n        [number]        NVARCHAR(50) NULL,\r\n        code            NVARCHAR(50) NULL,\r\n        forename        NVARCHAR(150) NULL,\r\n        surname         NVARCHAR(150) NULL,\r\n        dob             NVARCHAR(50) NULL,\r\n        nationality     NVARCHAR(100) NULL,\r\n        [url]           NVARCHAR(500) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 4. RACES\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.races', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.races (\r\n        raceId          NVARCHAR(50) NULL,\r\n        [year]          NVARCHAR(50) NULL,\r\n        [round]         NVARCHAR(50) NULL,\r\n        circuitId       NVARCHAR(50) NULL,\r\n        [name]          NVARCHAR(200) NULL,\r\n        [date]          NVARCHAR(50) NULL,\r\n        [time]          NVARCHAR(50) NULL,\r\n        [url]           NVARCHAR(500) NULL,\r\n        fp1_date        NVARCHAR(50) NULL,\r\n        fp1_time        NVARCHAR(50) NULL,\r\n        fp2_date        NVARCHAR(50) NULL,\r\n        fp2_time        NVARCHAR(50) NULL,\r\n        fp3_date        NVARCHAR(50) NULL,\r\n        fp3_time        NVARCHAR(50) NULL,\r\n        quali_date      NVARCHAR(50) NULL,\r\n        quali_time      NVARCHAR(50) NULL,\r\n        sprint_date     NVARCHAR(50) NULL,\r\n        sprint_time     NVARCHAR(50) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 5. RESULTS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.results', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.results (\r\n        resultId         NVARCHAR(50) NULL,\r\n        raceId           NVARCHAR(50) NULL,\r\n        driverId         NVARCHAR(50) NULL,\r\n        constructorId    NVARCHAR(50) NULL,\r\n        [number]         NVARCHAR(50) NULL,\r\n        grid             NVARCHAR(50) NULL,\r\n        position         NVARCHAR(50) NULL,\r\n        positionText     NVARCHAR(50) NULL,\r\n        positionOrder    NVARCHAR(50) NULL,\r\n        points           NVARCHAR(50) NULL,\r\n        laps             NVARCHAR(50) NULL,\r\n        [time]           NVARCHAR(100) NULL,\r\n        milliseconds     NVARCHAR(100) NULL,\r\n        fastestLap       NVARCHAR(50) NULL,\r\n        [rank]           NVARCHAR(50) NULL,\r\n        fastestLapTime   NVARCHAR(100) NULL,\r\n        fastestLapSpeed  NVARCHAR(50) NULL,\r\n        statusId         NVARCHAR(50) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 6. PIT STOPS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.pit_stops', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.pit_stops (\r\n        raceId          NVARCHAR(50) NULL,\r\n        driverId        NVARCHAR(50) NULL,\r\n        [stop]          NVARCHAR(50) NULL,\r\n        lap             NVARCHAR(50) NULL,\r\n        [time]          NVARCHAR(100) NULL,\r\n        duration        NVARCHAR(100) NULL,\r\n        milliseconds    NVARCHAR(100) NULL\r\n    );\r\nEND;\r\n\r\n-- =====================================================\r\n-- 7. STATUS\r\n-- =====================================================\r\n\r\nIF OBJECT_ID('bronze.status', 'U') IS NULL\r\nBEGIN\r\n    CREATE TABLE bronze.[status] (\r\n        statusId        NVARCHAR(50) NULL,\r\n        [status]        NVARCHAR(150) NULL\r\n    );\r\nEND;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
 			}
 		],
 		"annotations": []
